@@ -13,7 +13,7 @@ Nosso processo seletivo é simples e direto: queremos conhecer sua forma de pens
 * Conhecer as leis que regem o nosso ramo do cooperativismo:
   * [LEI Nº 5.764, DE 16 DE DEZEMBRO DE 1971](http://www.planalto.gov.br/ccivil_03/Leis/L5764.htm)
   * [LEI Nº 12.690, DE 19 DE JULHO DE 2012](http://www.planalto.gov.br/CCIVIL_03/_Ato2011-2014/2012/Lei/L12690.htm)
-* Conhecer e aceitar os termos de nosso [Estatuto](https://github.com/LibreCodeCoop/estatuto/releases/latest/download/estatuto.pdf) e [Regimento Interno](https://gitlab.com/librecodecoop/regimento-interno)
+* Conhecer e aceitar os termos de nosso [Estatuto](https://github.com/LibreCodeCoop/estatuto/releases/latest/download/estatuto.pdf) e [Regimento Interno](https://github.com/LibreCodeCoop/regimento-interno/releases/latest/download/regimento.pdf)
 * Atuar na atividade fim da cooperativa
 * Não atuar como sócio em empresa na atividade fim da LibreCode
 * Dar uma olhada nos [materiais de apoio](/jobs/materiais-de-apoio)
