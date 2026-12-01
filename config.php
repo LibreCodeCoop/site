@@ -10,6 +10,11 @@ return [
     'chatwoot_token' => '1FWLmSUAXnZd8qhUB5rsPCdq',
     'baseUrl' => '/',
     'site_url' => 'https://librecode.coop',
+    'canonicalUrl' => function ($page) {
+        $path = trim($page->getPath(), '/');
+
+        return rtrim($page->site_url, '/').($path === '' ? '/' : "/{$path}/");
+    },
     'title' => 'LibreCode',
     'description' => 'Cooperativa de tecnologia da informação especializada em desenvolvimento de soluções com licença livre.',
     'collections' => [
@@ -17,6 +22,24 @@ return [
             'path' => 'posts/{-title}',
             'author' => 'LibreCode',
             'sort' => '-date',
+            'comparisons' => function ($post) {
+                $document = new \DOMDocument();
+                $document->loadHTML('<?xml encoding="utf-8"?>'.$post->getContent(), LIBXML_NOERROR);
+                $xpath = new \DOMXPath($document);
+                $comparisons = [];
+
+                foreach ($xpath->query('//div[@class="lc-comparison"]/details') as $details) {
+                    $textOf = fn ($query) => trim($xpath->evaluate("string($query)", $details));
+
+                    $comparisons[] = [
+                        'proprietary' => $textOf('.//*[@class="lc-comparison__from"]'),
+                        'free' => $textOf('.//*[@class="lc-comparison__to"]'),
+                        'description' => $textOf('./p'),
+                    ];
+                }
+
+                return $comparisons;
+            },
             'map' => function ($post) {
                 $postLang = current_path_locale($post);
                 $path = 'assets/images/posts/'.$post->getFilename();

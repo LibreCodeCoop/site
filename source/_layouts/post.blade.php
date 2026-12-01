@@ -10,7 +10,7 @@
         'description' => $page->description,
         'datePublished' => date('Y-m-d', $page->date),
         'inLanguage' => 'pt-BR',
-        'mainEntityOfPage' => $page->site_url . $page->getPath(),
+        'mainEntityOfPage' => $page->canonicalUrl(),
         'author' => [
             '@type' => $page->author === 'LibreCode' ? 'Organization' : 'Person',
             'name' => $page->author,
@@ -30,6 +30,22 @@
             'description' => $page->image_description,
         ],
     ];
+
+    $comparisons = $page->comparisons();
+
+    if ($comparisons) {
+        $structuredData['about'] = [
+            '@type' => 'ItemList',
+            'name' => 'Ferramentas proprietárias e suas alternativas livres',
+            'numberOfItems' => count($comparisons),
+            'itemListElement' => array_map(fn ($comparison, $index) => [
+                '@type' => 'ListItem',
+                'position' => $index + 1,
+                'name' => "{$comparison['free']}: alternativa a {$comparison['proprietary']}",
+                'description' => $comparison['description'],
+            ], $comparisons, array_keys($comparisons)),
+        ];
+    }
 @endphp
   <script type="application/ld+json">{!! json_encode($structuredData, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
 @endif
