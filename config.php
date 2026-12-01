@@ -10,6 +10,11 @@ return [
     'chatwoot_token' => '1FWLmSUAXnZd8qhUB5rsPCdq',
     'baseUrl' => '/',
     'site_url' => 'https://librecode.coop',
+    'canonicalUrl' => function ($page) {
+        $path = trim($page->getPath(), '/');
+
+        return rtrim($page->site_url, '/').($path === '' ? '/' : "/{$path}/");
+    },
     'title' => 'LibreCode',
     'description' => 'Cooperativa de tecnologia da informação especializada em desenvolvimento de soluções com licença livre.',
     'collections' => [

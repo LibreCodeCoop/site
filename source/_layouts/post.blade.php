@@ -10,7 +10,7 @@
         'description' => $page->description,
         'datePublished' => date('Y-m-d', $page->date),
         'inLanguage' => 'pt-BR',
-        'mainEntityOfPage' => $page->site_url . $page->getPath(),
+        'mainEntityOfPage' => $page->canonicalUrl(),
         'author' => [
             '@type' => $page->author === 'LibreCode' ? 'Organization' : 'Person',
             'name' => $page->author,
