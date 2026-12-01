@@ -36,8 +36,56 @@ final class ConfigTest extends TestCase
         yield 'folder index without leading slash' => ['jobs/exercicios', 'https://librecode.coop/jobs/exercicios/'];
     }
 
+    public function testComparisonsAreReadFromPostContent(): void
+    {
+        $post = $this->postWithContent(<<<'HTML'
+            <p>Introdução com acentuação.</p>
+            <div class="lc-comparison">
+            <details name="lc-comparison">
+            <summary>
+            <span class="lc-comparison__area">Reuniões</span>
+            <span class="lc-comparison__swap">
+            <span class="lc-comparison__from">Microsoft Teams / Zoom</span>
+            <strong class="lc-comparison__to">Nextcloud Talk / Jitsi</strong>
+            </span>
+            </summary>
+            <p>Videoconferências em servidor próprio.</p>
+            </details>
+            </div>
+            HTML);
+
+        self::assertSame([
+            [
+                'proprietary' => 'Microsoft Teams / Zoom',
+                'free' => 'Nextcloud Talk / Jitsi',
+                'description' => 'Videoconferências em servidor próprio.',
+            ],
+        ], $this->config()['collections']['posts']['comparisons']($post));
+    }
+
+    public function testPostWithoutComparisonReturnsEmptyList(): void
+    {
+        $post = $this->postWithContent('<p>Somente texto.</p>');
+
+        self::assertSame([], $this->config()['collections']['posts']['comparisons']($post));
+    }
+
     private function config(): array
     {
         return require __DIR__.'/../../config.php';
+    }
+
+    private function postWithContent(string $content): object
+    {
+        return new class($content) {
+            public function __construct(private string $content)
+            {
+            }
+
+            public function getContent(): string
+            {
+                return $this->content;
+            }
+        };
     }
 }
