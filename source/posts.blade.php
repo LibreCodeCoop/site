@@ -32,9 +32,35 @@ description: Artigos da LibreCode sobre cooperativismo, software livre, assinatu
                                 <p>{{ $post->description }}</p>
                             </article>
                         </div>
+                    </div>
+                </a>
+            @endif
+
+            @if ($remainingPosts->count())
+                <div class="lc-journal__head" data-reveal="up">
+                    <p class="lc-eyebrow">Todos os artigos</p>
+                </div>
+
+                <div class="lc-journal__grid" data-reveal="stagger">
+                    @foreach ($remainingPosts as $post)
+                        <article class="lc-post-card">
+                            <a class="lc-post-card__media" href="{{ $post->getUrl() }}" tabindex="-1" aria-hidden="true">
+                                <img src="{{ $post->cover_image }}" alt="" loading="lazy">
+                            </a>
+                            <div class="lc-post-card__body">
+                                <time class="lc-post-card__date" datetime="{{ date('Y-m-d', $post->date) }}">{{ $formatDate($post->date) }}</time>
+                                <h3 class="lc-post-card__title">
+                                    <a href="{{ $post->getUrl() }}">{{ $post->title }}</a>
+                                </h3>
+                                <p class="lc-post-card__excerpt">{{ $post->description }}</p>
+                                <span class="lc-post-card__read">Ler artigo <span aria-hidden="true">→</span></span>
+                            </div>
+                        </article>
                     @endforeach
                 </div>
-            </div>
-        </section>
-    </main>
+            @endif
+
+        </div>
+    </section>
+</main>
 @endsection

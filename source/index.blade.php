@@ -1,14 +1,55 @@
+---
+title: LibreCode — Cooperativa de Software Livre
+description: Cooperativa de tecnologia especializada em soluções corporativas com software livre. Nuvem privada, gestão, CRM, atendimento e automação com hospedagem no Brasil.
+---
+
 @extends('_layouts.main')
 
 @section('body')
-  <!--==========================
-    Intro Section
-  ============================-->
-  <section id="intro" class="clearfix">
-    <div class="container">
-        <div class="intro-info">
-          <h2>Tecnologia com <br> <span>transparência</span> e <span>liberdade</span></h2>
-          <p>Somos uma cooperativa digital de especialistas em desenvolvimento de software livre</p>
+
+  {{-- ==========================  HERO  ========================== --}}
+  <section id="intro" class="lc-hero">
+    <div class="lc-hero__inner">
+      <p class="lc-eyebrow lc-hero__eyebrow" data-reveal="up">Cooperativa de tecnologia livre</p>
+
+      <h1 data-hero-title>
+        <span class="lc-line"><span>Tecnologia com</span></span>
+        <span class="lc-line"><span class="lc-accent">transparência</span></span>
+        <span class="lc-line"><span>e <span class="lc-accent">liberdade</span></span></span>
+      </h1>
+
+      <p class="lc-hero__lead" data-reveal="up">
+        Somos uma cooperativa digital de especialistas em desenvolvimento de software livre.
+      </p>
+
+      <div class="lc-hero__actions" data-reveal="up">
+        <a href="#why-us" class="lc-btn">Ver soluções <span class="lc-btn__arrow">→</span></a>
+        <a href="{{ $page->baseUrl }}jobs" class="lc-btn lc-btn--ghost">Coopere conosco</a>
+      </div>
+
+      <div class="lc-terminal" data-reveal="up" aria-hidden="true">
+        <div class="lc-terminal__bar">
+          <i></i><i></i><i></i>
+          <span>~/librecode</span>
+        </div>
+        <div class="lc-terminal__body">
+          <span data-terminal><span class="p">$</span> whoami</span><span class="lc-caret"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="lc-scrollcue" aria-hidden="true">
+      role para explorar
+      <span></span>
+    </div>
+  </section>
+
+  {{-- ==========================  PRINCÍPIOS (marquee)  ========================== --}}
+  <section class="lc-principles" aria-label="Princípios do cooperativismo">
+    <div class="lc-marquee">
+      <div class="lc-marquee__track" data-marquee data-speed="60">
+        <span>Adesão livre</span><span>Gestão democrática</span><span>Participação econômica</span><span>Autonomia</span><span>Educação, formação &amp; informação</span><span>Intercooperação</span><span>Interesse pela comunidade</span>
+        <span>Adesão livre</span><span>Gestão democrática</span><span>Participação econômica</span><span>Autonomia</span><span>Educação &amp; formação</span><span>Intercooperação</span><span>Interesse pela comunidade</span>
       </div>
     </div>
   </section>
@@ -76,14 +117,14 @@
         </div>
       </div>
     </section>
-    <!--==========================
-      Clients Section
-    ============================-->
-    <section id="clients">
-      <div class="container">
-        <div class="section-header">
-          <h3>Clientes</h3>
-          <p>Nossa reconhecida expertise e a singularidade de nosso modelo de negócio é creditada por diversos atores dos setores público, privado e do terceiro setor.</p>
+
+    {{-- ==========================  SOLUÇÕES  ========================== --}}
+    <section id="why-us" class="lc-section lc-section--ink" style="padding-top:0">
+      <div class="lc-shell">
+        <div class="lc-head" data-reveal="up">
+          <p class="lc-eyebrow lc-eyebrow--index"><b>03</b> / Soluções</p>
+          <h2>Ferramentas livres, prontas para o seu contexto</h2>
+          <p>Todas as nossas soluções podem ser customizadas e adaptadas às necessidades de cada cliente. Confira!</p>
         </div>
         <div class="row no-gutters clients-wrap clearfix wow fadeInUp">
           <div class="col-lg-3 col-md-4 col-xs-6">
@@ -125,7 +166,71 @@
             <div class="client-logo">
               <img src="{{ $page->baseUrl }}assets/images/clients/amperj.jpg" class="img-fluid" alt="Logo da AMPERJ">
             </div>
-          </div>
+          </article>
+
+        </div>
+
+        <div class="lc-tools-head" data-reveal="up">
+          <h3>E todo o ecossistema livre que a sua operação precisa</h3>
+          <p>Implantamos, hospedamos e damos suporte a aplicações livres para gestão, análise de dados e educação.</p>
+        </div>
+
+        <div class="lc-tools" data-reveal="stagger">
+          <article class="lc-tool">
+            <div class="lc-tool__logo"><img loading="lazy" src="{{ $page->baseUrl }}assets/images/solucoes/matomo.png" alt="Logo do Matomo"></div>
+            <h4>Matomo</h4>
+            <p>Analytics web com total privacidade e dados sob seu controle.</p>
+          </article>
+          <article class="lc-tool">
+            <div class="lc-tool__logo"><img loading="lazy" src="{{ $page->baseUrl }}assets/images/solucoes/suitecrm.png" alt="Logo do SuiteCRM"></div>
+            <h4>SuiteCRM</h4>
+            <p>Gestão de relacionamento com clientes, sem licença por usuário.</p>
+          </article>
+          <article class="lc-tool">
+            <div class="lc-tool__logo"><img loading="lazy" src="{{ $page->baseUrl }}assets/images/solucoes/mautic.png" alt="Logo do Mautic"></div>
+            <h4>Mautic</h4>
+            <p>Automação de marketing para campanhas e gestão de leads.</p>
+          </article>
+          <article class="lc-tool">
+            <div class="lc-tool__logo"><img loading="lazy" src="{{ $page->baseUrl }}assets/images/solucoes/akaunting.png" alt="Logo do Akaunting"></div>
+            <h4>Akaunting</h4>
+            <p>Gestão financeira e contábil online para a sua organização.</p>
+          </article>
+          <article class="lc-tool">
+            <div class="lc-tool__logo"><img loading="lazy" src="{{ $page->baseUrl }}assets/images/solucoes/kimai.png" alt="Logo do Kimai"></div>
+            <h4>Kimai</h4>
+            <p>Controle de tempo e apontamento de horas trabalhadas.</p>
+          </article>
+          <article class="lc-tool">
+            <div class="lc-tool__logo"><img loading="lazy" src="{{ $page->baseUrl }}assets/images/solucoes/limesurvey.png" alt="Logo do LimeSurvey"></div>
+            <h4>LimeSurvey</h4>
+            <p>Pesquisas e formulários avançados com dados soberanos.</p>
+          </article>
+          <article class="lc-tool">
+            <div class="lc-tool__logo"><img loading="lazy" src="{{ $page->baseUrl }}assets/images/solucoes/yourls.png" alt="Logo do Yourls"></div>
+            <h4>Yourls</h4>
+            <p>Encurtador de URLs próprio, com métricas e sob seu domínio.</p>
+          </article>
+          <article class="lc-tool">
+            <div class="lc-tool__logo"><img loading="lazy" src="{{ $page->baseUrl }}assets/images/solucoes/moodle.png" alt="Logo do Moodle"></div>
+            <h4>Moodle</h4>
+            <p>Ambiente completo de ensino a distância e cursos online.</p>
+          </article>
+          <article class="lc-tool">
+            <div class="lc-tool__logo"><img loading="lazy" src="{{ $page->baseUrl }}assets/images/solucoes/ieducar.png" alt="Logo do iEducar"></div>
+            <h4>iEducar</h4>
+            <p>Gestão escolar pública, da matrícula ao histórico acadêmico.</p>
+          </article>
+          <article class="lc-tool">
+            <div class="lc-tool__logo"><img loading="lazy" src="{{ $page->baseUrl }}assets/images/solucoes/ojs.png" alt="Logo do OJS"></div>
+            <h4>OJS</h4>
+            <p>Publicação e gestão de periódicos científicos (Open Journal Systems).</p>
+          </article>
+        </div>
+
+        <div class="lc-tools-cta" data-reveal="up">
+          <p>Precisa de algo específico? Desenhamos a arquitetura sob medida para o seu caso.</p>
+          <a href="#contact" class="lc-btn">Solicitar diagnóstico <span class="lc-btn__arrow">→</span></a>
         </div>
       </div>
     </section>
@@ -169,9 +274,13 @@
               Ir para Github Sponsor
             </a>
           </div>
+          <aside class="lc-support__aside">
+            <p># cada contribuição financia<br>&nbsp;&nbsp;correções, novas funcionalidades<br>&nbsp;&nbsp;e a manutenção de código<br>&nbsp;&nbsp;auditável e livre para todos.</p>
+          </aside>
         </div>
       </div>
-    </section><!-- #intro -->
+    </section>
+
   </main>
 
   @include('_partials.contact_form')

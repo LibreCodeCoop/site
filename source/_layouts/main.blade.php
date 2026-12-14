@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ $page->language ?? 'en' }}">
+<html lang="{{ $page->language ?? 'pt-BR' }}">
 <head>
   @php
     $siteName = $page->siteName ?? 'LibreCode';
@@ -109,10 +109,45 @@
   <link href="{{ $page->baseUrl }}assets/images/apple-touch-icon.png" rel="apple-touch-icon">
 
   <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,700,700i|Montserrat:300,400,500,700" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&family=Open+Sans:wght@300;400;700&family=Montserrat:wght@300;400;500;700&display=swap" rel="stylesheet">
 
   <!-- Libraries CSS Files -->
   <link href="{{ $page->baseUrl }}assets/lib/font-awesome/css/font-awesome.min.css" rel="stylesheet">
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var storageKey = 'lc-theme';
+      var storedTheme;
+
+      try { storedTheme = localStorage.getItem(storageKey); } catch (error) {}
+
+      function applyTheme(theme) {
+        root.setAttribute('data-theme', theme);
+        var toggles = document.querySelectorAll('[data-theme-toggle]');
+        for (var index = 0; index < toggles.length; index++) {
+          toggles[index].setAttribute('aria-pressed', theme === 'light' ? 'true' : 'false');
+        }
+      }
+
+      applyTheme(storedTheme === 'light' ? 'light' : 'dark');
+
+      document.addEventListener('DOMContentLoaded', function () {
+        applyTheme(root.getAttribute('data-theme'));
+      });
+
+      document.addEventListener('click', function (event) {
+        if (!event.target || !event.target.closest || !event.target.closest('[data-theme-toggle]')) {
+          return;
+        }
+        var theme = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        applyTheme(theme);
+        try { localStorage.setItem(storageKey, theme); } catch (error) {}
+      });
+    })();
+  </script>
 
   <!-- Main Stylesheet File -->
   <link rel="stylesheet" href="{{ mix('css/main.css', 'assets/build') }}">
@@ -124,8 +159,31 @@
 </head>
 
 <body>
+    <a href="#main" class="lc-skip">Pular para o conteúdo</a>
+    <div class="lc-progress" aria-hidden="true"></div>
     @include('_layouts.header')
     @yield('body')
     @include('_layouts.footer')
+
+    {{-- Production only, so dev and PR previews don't open real conversations. --}}
+    @if ($page->production)
+    <!-- Chatwoot widget -->
+    <script>
+      (function (documentRef, scriptTagName) {
+        var chatwootBaseUrl = "https://chatwoot.librecode.coop";
+        var chatwootScript = documentRef.createElement(scriptTagName);
+        var firstScriptTag = documentRef.getElementsByTagName(scriptTagName)[0];
+        chatwootScript.src = chatwootBaseUrl + "/packs/js/sdk.js";
+        chatwootScript.async = true;
+        firstScriptTag.parentNode.insertBefore(chatwootScript, firstScriptTag);
+        chatwootScript.onload = function () {
+          window.chatwootSDK.run({
+            websiteToken: '{{ $page->chatwoot_token }}',
+            baseUrl: chatwootBaseUrl
+          });
+        };
+      })(document, "script");
+    </script>
+    @endif
 </body>
 </html>

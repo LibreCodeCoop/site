@@ -4,11 +4,15 @@
     "license": "AGPL-3.0-or-later",
     "require": {
         "tightenco/jigsaw": "^1.7",
-        "gregwar/captcha": "^1.2",
+        "gregwar/captcha": "^2.1",
         "libresign/espeak": "dev-main",
         "nesbot/carbon": "^3.3",
         "elaborate-code/jigsaw-localization": "dev-main",
-        "samdark/sitemap": "^2.4"
+        "samdark/sitemap": "^3.0"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^13.3",
+        "mikey179/vfsstream": "^1.6"
     },
     "autoload": {
         "psr-4": {
@@ -21,6 +25,9 @@
         ],
         "dev": [
             "npm run watch"
+        ],
+        "test": [
+            "vendor/bin/phpunit --colors=always"
         ],
         "prod": [
             "npm run prod"

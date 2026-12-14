@@ -5,6 +5,9 @@ use Illuminate\Support\Str;
 return [
     'production' => false,
     'matomo_container' => 'Ux1Y5m98_dev_08f02616a270a3d80b35beb7',
+    // Public client-side widget identifier (not a secret): it is always visible in the rendered HTML.
+    // Kept in config so it is configurable per environment, like matomo_container.
+    'chatwoot_token' => '1FWLmSUAXnZd8qhUB5rsPCdq',
     'baseUrl' => '/',
     'title' => 'LibreCode Cooperativa de Software Livre',
     'siteName' => 'LibreCode',
@@ -47,6 +50,24 @@ return [
             'path' => 'posts/{-title}',
             'author' => 'LibreCode',
             'sort' => '-date',
+            'comparisons' => function ($post) {
+                $document = new \DOMDocument();
+                $document->loadHTML('<?xml encoding="utf-8"?>'.$post->getContent(), LIBXML_NOERROR);
+                $xpath = new \DOMXPath($document);
+                $comparisons = [];
+
+                foreach ($xpath->query('//div[@class="lc-comparison"]/details') as $details) {
+                    $textOf = fn ($query) => trim($xpath->evaluate("string($query)", $details));
+
+                    $comparisons[] = [
+                        'proprietary' => $textOf('.//*[@class="lc-comparison__from"]'),
+                        'free' => $textOf('.//*[@class="lc-comparison__to"]'),
+                        'description' => $textOf('./p'),
+                    ];
+                }
+
+                return $comparisons;
+            },
             'map' => function ($post) {
                 $postLang = current_path_locale($post);
                 $path = 'assets/images/posts/'.$post->getFilename();
@@ -60,7 +81,7 @@ return [
                     $post->set('gravatar', $author->gravatar);
                 }
 
-                if(empty($post->cover_image)){
+                if(! $post->cover_image){
                     if(file_exists(__DIR__.'/source/'.$path.'/cover.jpg')){
                         $post->set('cover_image',$post->baseUrl.$path.'/cover.jpg');
                     } elseif(file_exists(__DIR__.'/source/'.$alternativePath.'/cover.jpg')){
@@ -70,7 +91,7 @@ return [
                     }
                 }
 
-                if(empty($post->banner)){
+                if(! $post->banner){
                     if(file_exists(__DIR__.'/source/'.$path.'/banner.jpg')){
                         $post->set('banner',$post->baseUrl.$path.'/banner.jpg');
                     } elseif(file_exists(__DIR__.'/source/'.$alternativePath.'/banner.jpg')){
