@@ -111,6 +111,29 @@
         <div class="lc-article__banner" data-reveal="up">
             <img src="{{ $page->banner }}" alt="{{ $page->image_alt ?: $page->title }}" @if ($page->image_title) title="{{ $page->image_title }}" @endif loading="lazy">
         </div>
+      </div>
+    </section>
+
+    <section id="blog-author" class="blog-author ml-4">
+      {{$page->gravatar}}
+      <div class="container">
+        <div class="author-container d-flex align-items-center">
+          @foreach($team as $item => $option)
+            @if($option->name == $page->author)
+              @if($option->name == 'LibreCode')
+                <img src="{{$page->baseUrl }}assets/images/logo/librecode_author.jpg"
+                alt="Foto institucional da {{ $option->name }}" class="rounded-circle flex-shrink-0">
+              @else
+                <img src="https://www.gravatar.com/avatar/{{$option->gravatar}}?size=170"
+                alt="Foto de perfil de {{ $option->name }}" class="rounded-circle flex-shrink-0">
+              @endif
+              <div>
+                <h4>{{ $option->name }}</h4>
+                <div class="social-links">
+                  @foreach($option->social as $contact => $url)
+                  <a href="{{ $url }}" target="blank"><i class="lni lni-{{ $contact }}-original"></i></a>
+                  @endforeach
+                </div>
 
         <div class="lc-article__body" data-reveal="up">
             @yield('content')

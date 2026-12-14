@@ -1,71 +1,108 @@
 <!DOCTYPE html>
 <html lang="{{ $page->language ?? 'pt-BR' }}">
 <head>
+  @php
+    $siteName = $page->siteName ?? 'LibreCode';
+    $defaultTitle = $page->title ?? 'LibreCode Cooperativa de Software Livre';
+    $metaTitle = trim(\Illuminate\Support\Str::limit($defaultTitle, 70, ''));
+    $metaDescription = $page->description ?? 'Cooperativa de tecnologia da informação especializada em desenvolvimento de soluções com licença livre.';
+    $currentUrl = $page->getUrl();
+    $organization = $page->organization ?? [];
+    $organizationName = $organization['name'] ?? 'LibreCode';
+    $organizationLegalName = $organization['legalName'] ?? $organizationName;
+    $organizationUrl = $organization['url'] ?? $currentUrl;
+    $organizationLogo = $organization['logo'] ?? 'assets/images/logo/librecode.png';
+    $organizationEmail = $organization['email'] ?? 'contato@librecode.coop';
+    $organizationTelephone = $organization['telephone'] ?? '+55-21-2042-2073';
+    $organizationSameAs = $organization['sameAs'] ?? [];
+    $logoUrl = str_starts_with($organizationLogo, 'http')
+        ? $organizationLogo
+        : rtrim($page->baseUrl, '/') . '/' . ltrim($organizationLogo, '/');
+    $ogImage = !empty($og_image) ? $og_image : $logoUrl;
+    $isArticle = !empty($page->date);
+    $isHomePage = rtrim($currentUrl, '/') === rtrim($page->baseUrl, '/');
+
+    $organizationSchema = [
+        '@context' => 'https://schema.org',
+        '@type' => 'Organization',
+        'name' => $organizationName,
+        'legalName' => $organizationLegalName,
+        'url' => $organizationUrl,
+        'logo' => $logoUrl,
+        'email' => $organizationEmail,
+        'telephone' => $organizationTelephone,
+        'sameAs' => $organizationSameAs,
+    ];
+
+    $webPageSchema = [
+        '@context' => 'https://schema.org',
+        '@type' => $isArticle ? 'Article' : 'WebPage',
+        'name' => $metaTitle,
+        'headline' => $page->title ?? $metaTitle,
+        'description' => $metaDescription,
+        'url' => $currentUrl,
+        'isPartOf' => [
+            '@type' => 'WebSite',
+            'name' => $siteName,
+            'url' => $organizationUrl,
+        ],
+    ];
+
+    if ($isArticle) {
+        $webPageSchema['author'] = [
+            '@type' => 'Organization',
+            'name' => $page->author ?? $siteName,
+        ];
+        $webPageSchema['publisher'] = [
+            '@type' => 'Organization',
+            'name' => $organizationName,
+            'logo' => [
+                '@type' => 'ImageObject',
+                'url' => $logoUrl,
+            ],
+        ];
+        $webPageSchema['datePublished'] = date('c', $page->date);
+        $webPageSchema['image'] = $page->banner ?? $page->cover_image ?? $ogImage;
+        $webPageSchema['mainEntityOfPage'] = $currentUrl;
+    }
+
+    $schemas = [$organizationSchema, $webPageSchema];
+
+    if ($isHomePage && !empty($page->homepageFaq)) {
+        $schemas[] = [
+            '@context' => 'https://schema.org',
+            '@type' => 'FAQPage',
+            'mainEntity' => array_map(function ($item) {
+                return [
+                    '@type' => 'Question',
+                    'name' => $item['question'],
+                    'acceptedAnswer' => [
+                        '@type' => 'Answer',
+                        'text' => $item['answer'],
+                    ],
+                ];
+            }, $page->homepageFaq),
+        ];
+    }
+  @endphp
   <meta charset="utf-8">
-  <title>{{ $page->title ?? 'LibreCode — Cooperativa de Software Livre' }}</title>
+  <title>{{ $metaTitle }}</title>
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <meta name="keywords" content="software livre, cooperativa tecnologia, nuvem privada, ERP, CRM, automação de marketing, hospedagem Brasil, LGPD, soberania digital, suporte em português">
-  <meta name="description" content="{{ $page->description ?? 'Cooperativa de tecnologia especializada em soluções corporativas com software livre. Nuvem privada, gestão, CRM, atendimento e automação com hospedagem no Brasil, suporte em português e foco em LGPD.' }}">
-  <meta name="author" content="LibreCode Cooperativa">
-  <meta name="robots" content="index, follow">
-
-  <link rel="canonical" href="{{ $page->canonicalUrl() }}">
-
-  <!-- Open Graph / Facebook -->
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="{{ $page->canonicalUrl() }}">
-  <meta property="og:site_name" content="LibreCode">
-  <meta property="og:title" content="{{ $page->title ?? 'LibreCode — Cooperativa de Software Livre' }}">
-  <meta property="og:description" content="{{ $page->description ?? 'Cooperativa de tecnologia especializada em soluções corporativas com software livre. Nuvem privada, gestão, CRM, atendimento e automação com hospedagem no Brasil.' }}">
-  @if ($page->og_image)
-    <meta property="og:image" content="{{ $page->site_url }}{{ $page->og_image }}"/>
-    <meta property="og:image:alt" content="{{ $page->image_alt }}"/>
-  @else
-    <meta property="og:image" content="{{ $page->baseUrl }}assets/images/logo/librecode_large.png"/>
-  @endif
-
-  <!-- Twitter -->
+  <meta content="" name="keywords">
+  <meta name="description" content="{{ $metaDescription }}">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta property="og:image" content="{{ $ogImage }}"/>
+  <meta property="og:url" content="{{ $currentUrl }}">
+  <meta property="og:type" content="{{ $isArticle ? 'article' : 'website' }}">
+  <meta property="og:site_name" content="{{ $siteName }}">
+  <meta property="og:title" content="{{ $metaTitle }}">
+  <meta property="og:description" content="{{ $metaDescription }}">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="{{ $page->title ?? 'LibreCode' }}">
-  <meta name="twitter:description" content="{{ $page->description ?? 'Cooperativa de tecnologia especializada em soluções corporativas com software livre.' }}">
-  @if ($page->og_image)
-    <meta name="twitter:image" content="{{ $page->site_url }}{{ $page->og_image }}">
-    <meta name="twitter:image:alt" content="{{ $page->image_alt }}">
-  @else
-    <meta name="twitter:image" content="{{ $page->baseUrl }}assets/images/logo/librecode_large.png">
-  @endif
+  <meta name="twitter:title" content="{{ $metaTitle }}">
+  <meta name="twitter:description" content="{{ $metaDescription }}">
+  <meta name="twitter:image" content="{{ $ogImage }}">
 
-  <!-- Schema.org JSON-LD -->
-  <script type="application/ld+json">
-  {
-    "@@context": "https://schema.org",
-    "@@type": "Organization",
-    "name": "LibreCode",
-    "legalName": "LibreCode Cooperativa de Tecnologia",
-    "url": "https://librecode.coop",
-    "logo": "{{ $page->baseUrl }}assets/images/logo/librecode.png",
-    "description": "Cooperativa de tecnologia da informação especializada em desenvolvimento de soluções com licença livre",
-    "foundingDate": "2018",
-    "address": { "@@type": "PostalAddress", "addressCountry": "BR" },
-    "contactPoint": {
-      "@@type": "ContactPoint",
-      "contactType": "customer support",
-      "availableLanguage": ["Portuguese", "English"]
-    },
-    "sameAs": [
-      "https://github.com/librecodecoop",
-      "https://www.linkedin.com/company/librecode/",
-      "https://t.me/LibreCodeCoop",
-      "https://www.instagram.com/librecodecoop/",
-      "https://www.facebook.com/librecodecoop/"
-    ],
-    "serviceType": [
-      "Software Development", "Cloud Hosting", "IT Consulting",
-      "Digital Signature Solutions", "CRM Solutions", "Marketing Automation"
-    ]
-  }
-  </script>
-  @yield('structured_data')
+  <link rel="canonical" href="{{ $currentUrl }}">
 
   <!-- Favicons -->
   <link href="{{ $page->baseUrl }}assets/images/favico.png" rel="icon">
@@ -117,16 +154,7 @@
 
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css" />
   <script src="https://cdn.jsdelivr.net/gh/mcstudios/glightbox/dist/js/glightbox.min.js"></script>
-  <script>
-    var _mtm = window._mtm = window._mtm || [];
-    _mtm.push({'mtm.startTime': (new Date().getTime()), 'event': 'mtm.Start'});
-    (function() {
-      var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
-      g.async=true;
-      g.src='https://matomo.librecode.coop/js/container_{{ $page->matomo_container }}.js';
-      s.parentNode.insertBefore(g,s);
-    })();
-  </script>
+  <script type="application/ld+json">{!! json_encode($schemas, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT) !!}</script>
 
 </head>
 

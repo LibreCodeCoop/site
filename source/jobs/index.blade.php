@@ -1,7 +1,17 @@
 ---
-title: Coopere com a LibreCode — Faça parte da cooperativa
-description: Junte-se a uma cooperativa de desenvolvedores de software livre. Sem chefes, com cooperados. Conheça os benefícios, as áreas de atuação e como fazer parte da LibreCode.
+title: Coopere com a LibreCode
+description: Conheça a cultura cooperativista da LibreCode e as oportunidades para colaborar com a cooperativa.
 ---
+@extends('_layouts.main')
+@section('body')
+<main id="main" class="hight-jobs-page">
+
+    <section id="about">
+        <div class="container" data-aos="fade-up">
+
+          <header class="section-header mb-5">
+            <h1 class="display-4">Faça parte da LibreCode</h1>
+          </header>
 
 @extends('_layouts.main', ['og_image' => "/assets/images/librecode_team.jpeg"])
 @section('body')
@@ -54,21 +64,8 @@ description: Junte-se a uma cooperativa de desenvolvedores de software livre. Se
                 <p>Software livre é o software que concede liberdade ao usuário para executar, acessar e modificar o código-fonte, e redistribuir cópias com ou sem modificações. Essa mesma liberdade guia como nos organizamos.</p>
             </div>
 
-            <figure class="lc-jobs-figure" data-reveal="up">
-                <img src="{{ $page->baseUrl }}assets/images/librecode_team.jpeg" alt="Equipe da LibreCode reunida" loading="lazy">
-            </figure>
-
-            <div class="lc-why" data-reveal="stagger">
-                <article class="lc-why__card">
-                    <div class="lc-why__idx">// 01</div>
-                    <h3>Cooperativa de TI</h3>
-                    <p>Somos profissionais de tecnologia da informação especializados no desenvolvimento e na implantação de soluções em software livre — donos do próprio trabalho e das próprias decisões.</p>
-                </article>
-                <article class="lc-why__card">
-                    <div class="lc-why__idx">// 02</div>
-                    <h3>Trabalho com propósito</h3>
-                    <p>Aqui ninguém precisa de terno e gravata — só de vontade de cooperar e construir tecnologia com propósito. A liberdade não está só no código, mas também no nosso espírito cooperativo.</p>
-                </article>
+            <div class="col-lg-6 background order-lg-2 mt-3">
+              <img src="{{ $page->baseUrl }}assets/images/librecode_team.jpeg" class="img-fluid" alt="Equipe da LibreCode reunida">
             </div>
         </div>
     </section>
