@@ -158,9 +158,9 @@ O **SuiteCRM** é uma ferramenta livre de CRM projetada para gerenciar o ciclo d
 
 - **Por que adotar:** oferece visão do funil de vendas, gestão de oportunidades, emissão de propostas e relatórios. O acesso ao código permite customizações para adequar o sistema ao processo comercial da empresa.
 
-### 6. Akaunting: gestão financeira comercial
+### 6. LibreFinance: gestão financeira comercial
 
-O **Akaunting** é um software de contabilidade e gestão financeira voltado a Pequenas e Médias Empresas (PMEs) e startups.
+O **LibreFinance** é um software de contabilidade e gestão financeira voltado a Pequenas e Médias Empresas (PMEs) e startups.
 
 - **Por que adotar:** permite gerenciar fluxo de caixa, emitir faturas, acompanhar despesas e gerar relatórios financeiros, substituindo planilhas manuais e sistemas pouco flexíveis.
 
