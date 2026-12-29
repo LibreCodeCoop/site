@@ -139,11 +139,13 @@
       });
     }
 
-    gsap.utils.toArray("[data-marquee]").forEach(function (marqueeTrack) {
+    function initMarquee(marqueeTrack) {
+      if (marqueeTrack.dataset.marqueeReady) return;
       var pixelsPerSecond = parseFloat(marqueeTrack.dataset.speed || "40");
       var originalNodes = Array.prototype.slice.call(marqueeTrack.children);
       var singleSetWidth = marqueeTrack.scrollWidth;
-      if (!singleSetWidth) return;
+      if (!singleSetWidth) return; // Hidden at this width; retried on resize.
+      marqueeTrack.dataset.marqueeReady = "1";
 
       // Clone the content until the track is wide enough to cover the viewport
       // plus one full set, so the wrapped loop never shows a gap.
@@ -164,7 +166,13 @@
           x: gsap.utils.unitize(gsap.utils.wrap(-singleSetWidth, 0))
         }
       });
-    });
+    }
+
+    function initMarquees() {
+      gsap.utils.toArray("[data-marquee]").forEach(initMarquee);
+    }
+    initMarquees();
+    window.addEventListener("resize", initMarquees);
 
     if (window.matchMedia("(pointer:fine)").matches) {
       document.querySelectorAll(".lc-btn").forEach(function (magneticButton) {

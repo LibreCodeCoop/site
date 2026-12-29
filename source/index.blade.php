@@ -52,7 +52,7 @@ description: Cooperativa de tecnologia especializada em soluções corporativas 
         </div>
       </div>
 
-      <div class="lc-logo-strip lc-marquee" data-reveal="up" aria-hidden="true">
+      <div class="lc-logo-strip lc-marquee" data-reveal="up" aria-hidden="true" tabindex="-1">
         <div class="lc-marquee__track" data-marquee data-speed="30">
           @foreach (array_merge($mainLogos, $toolLogos) as $logo)
             <span class="lc-logo-plate"><img loading="lazy" src="{{ $page->baseUrl }}assets/images/{{ $logo }}" alt=""></span>
