@@ -125,6 +125,18 @@
   background: var(--ink-fill-2);
   border-left: 3px solid var(--red);
 }
+.mobile-nav a.lc-nav-cta,
+.mobile-nav .active > a.lc-nav-cta {
+  margin-top: 20px;
+  padding-left: 12px;
+  color: #fff;
+  text-align: center;
+  background: var(--red);
+  border: 0;
+  border-radius: 8px;
+}
+.mobile-nav a.lc-nav-cta:hover,
+.mobile-nav a.lc-nav-cta:focus { background: var(--red-2); }
 .mobile-nav-active .mobile-nav { transform: translateX(0); }
 .mobile-nav-overly {
   position: fixed;

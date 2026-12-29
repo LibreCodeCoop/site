@@ -55,6 +55,12 @@
   padding: 0;
   max-width: 15ch;
 }
+/* Longer, offer-led headline: smaller so the buttons stay on the first screen. */
+.lc-hero--offer h1 {
+  font-size: clamp(1.9rem, min(7vw, 9.5vh), 4.6rem);
+  line-height: 1.04;
+  max-width: none;
+}
 .lc-hero h1 .lc-accent,
 #intro .intro-info h2 span { color: var(--red); font-style: normal; }
 
