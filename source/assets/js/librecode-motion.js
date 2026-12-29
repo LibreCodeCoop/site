@@ -139,13 +139,11 @@
       });
     }
 
-    function initMarquee(marqueeTrack) {
-      if (marqueeTrack.dataset.marqueeReady) return;
+    gsap.utils.toArray("[data-marquee]").forEach(function (marqueeTrack) {
       var pixelsPerSecond = parseFloat(marqueeTrack.dataset.speed || "40");
       var originalNodes = Array.prototype.slice.call(marqueeTrack.children);
       var singleSetWidth = marqueeTrack.scrollWidth;
-      if (!singleSetWidth) return; // Hidden at this width; retried on resize.
-      marqueeTrack.dataset.marqueeReady = "1";
+      if (!singleSetWidth) return;
 
       // Clone the content until the track is wide enough to cover the viewport
       // plus one full set, so the wrapped loop never shows a gap.
@@ -157,7 +155,7 @@
         });
       }
 
-      gsap.to(marqueeTrack, {
+      var marqueeTween = gsap.to(marqueeTrack, {
         x: -singleSetWidth,
         duration: singleSetWidth / pixelsPerSecond,
         ease: "none",
@@ -166,13 +164,17 @@
           x: gsap.utils.unitize(gsap.utils.wrap(-singleSetWidth, 0))
         }
       });
-    }
 
-    function initMarquees() {
-      gsap.utils.toArray("[data-marquee]").forEach(initMarquee);
-    }
-    initMarquees();
-    window.addEventListener("resize", initMarquees);
+      if (marqueeTrack.hasAttribute("data-pause-on-hover")) {
+        // Mouse only: a tap has no reliable "leave" and could freeze the row.
+        marqueeTrack.parentElement.addEventListener("pointerenter", function (event) {
+          if (event.pointerType === "mouse") marqueeTween.pause();
+        });
+        marqueeTrack.parentElement.addEventListener("pointerleave", function () {
+          marqueeTween.play();
+        });
+      }
+    });
 
     if (window.matchMedia("(pointer:fine)").matches) {
       document.querySelectorAll(".lc-btn").forEach(function (magneticButton) {

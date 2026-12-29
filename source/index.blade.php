@@ -8,14 +8,6 @@ description: Cooperativa de tecnologia especializada em soluções corporativas 
 @section('body')
 
   {{-- ==========================  HERO  ========================== --}}
-  @php
-    $mainLogos = ['solucoes/nextcloud.png', 'logo/libresign.png'];
-    $toolLogos = [
-      'solucoes/mailcow.svg', 'solucoes/matomo.png', 'solucoes/suitecrm.png', 'solucoes/mautic.png',
-      'solucoes/akaunting.png', 'solucoes/kimai.png', 'solucoes/limesurvey.png', 'solucoes/yourls.png',
-      'solucoes/moodle.png', 'solucoes/ieducar.png', 'solucoes/ojs.png',
-    ];
-  @endphp
   <section id="intro" class="lc-hero lc-hero--offer">
     <div class="lc-hero__inner">
       <p class="lc-eyebrow lc-hero__eyebrow" data-reveal="up">Cooperativa de tecnologia livre</p>
@@ -34,30 +26,6 @@ description: Cooperativa de tecnologia especializada em soluções corporativas 
       <div class="lc-hero__actions" data-reveal="up">
         <a href="#contact" class="lc-btn">Solicitar diagnóstico <span class="lc-btn__arrow">→</span></a>
         <a href="#why-us" class="lc-btn lc-btn--ghost">Ver soluções</a>
-      </div>
-
-      {{-- Decorative: every tool is named in the solutions section. Orbit on wide screens, strip on the others. --}}
-      <div class="lc-orbit" data-reveal="up" aria-hidden="true">
-        <div class="lc-orbit__core">
-          @foreach ($mainLogos as $logo)
-            <span class="lc-logo-plate"><img loading="lazy" src="{{ $page->baseUrl }}assets/images/{{ $logo }}" alt=""></span>
-          @endforeach
-        </div>
-        <div class="lc-orbit__ring">
-          @foreach ($toolLogos as $index => $logo)
-            <div class="lc-orbit__slot" style="--angle: {{ $index * 360 / count($toolLogos) }}deg">
-              <span class="lc-logo-plate"><img loading="lazy" src="{{ $page->baseUrl }}assets/images/{{ $logo }}" alt=""></span>
-            </div>
-          @endforeach
-        </div>
-      </div>
-
-      <div class="lc-logo-strip lc-marquee" data-reveal="up" aria-hidden="true" tabindex="-1">
-        <div class="lc-marquee__track" data-marquee data-speed="30">
-          @foreach (array_merge($mainLogos, $toolLogos) as $logo)
-            <span class="lc-logo-plate"><img loading="lazy" src="{{ $page->baseUrl }}assets/images/{{ $logo }}" alt=""></span>
-          @endforeach
-        </div>
       </div>
 
       <div class="lc-terminal" data-reveal="up" aria-hidden="true">
@@ -210,7 +178,7 @@ description: Cooperativa de tecnologia especializada em soluções corporativas 
       </div>
 
       <div class="lc-clients-row lc-marquee" data-reveal="up">
-        <div class="lc-marquee__track" data-marquee data-speed="34">
+        <div class="lc-marquee__track" data-marquee data-pause-on-hover data-speed="34">
           @php
             $clients = [
               'prefeitura-nikiti.png','client-2.png','client-3.png','client-4.jpg',
