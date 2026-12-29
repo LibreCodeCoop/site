@@ -9,11 +9,11 @@ description: Cooperativa de tecnologia especializada em soluções corporativas 
 
   {{-- ==========================  HERO  ========================== --}}
   @php
-    $solutionLogos = [
-      'solucoes/nextcloud.png', 'solucoes/mailcow.svg', 'solucoes/matomo.png', 'solucoes/suitecrm.png',
-      'solucoes/mautic.png', 'solucoes/akaunting.png', 'solucoes/kimai.png', 'logo/libresign.png',
-      'solucoes/limesurvey.png', 'solucoes/yourls.png', 'solucoes/moodle.png', 'solucoes/ieducar.png',
-      'solucoes/ojs.png',
+    $mainLogos = ['solucoes/nextcloud.png', 'logo/libresign.png'];
+    $toolLogos = [
+      'solucoes/mailcow.svg', 'solucoes/matomo.png', 'solucoes/suitecrm.png', 'solucoes/mautic.png',
+      'solucoes/akaunting.png', 'solucoes/kimai.png', 'solucoes/limesurvey.png', 'solucoes/yourls.png',
+      'solucoes/moodle.png', 'solucoes/ieducar.png', 'solucoes/ojs.png',
     ];
   @endphp
   <section id="intro" class="lc-hero lc-hero--offer">
@@ -38,10 +38,14 @@ description: Cooperativa de tecnologia especializada em soluções corporativas 
 
       {{-- Decorative: every tool is named in the solutions section. Orbit on wide screens, strip on the others. --}}
       <div class="lc-orbit" data-reveal="up" aria-hidden="true">
-        @include('_partials.chain_breaker')
+        <div class="lc-orbit__core">
+          @foreach ($mainLogos as $logo)
+            <span class="lc-logo-plate"><img loading="lazy" src="{{ $page->baseUrl }}assets/images/{{ $logo }}" alt=""></span>
+          @endforeach
+        </div>
         <div class="lc-orbit__ring">
-          @foreach ($solutionLogos as $index => $logo)
-            <div class="lc-orbit__slot" style="--angle: {{ $index * 360 / count($solutionLogos) }}deg">
+          @foreach ($toolLogos as $index => $logo)
+            <div class="lc-orbit__slot" style="--angle: {{ $index * 360 / count($toolLogos) }}deg">
               <span class="lc-logo-plate"><img loading="lazy" src="{{ $page->baseUrl }}assets/images/{{ $logo }}" alt=""></span>
             </div>
           @endforeach
@@ -50,7 +54,7 @@ description: Cooperativa de tecnologia especializada em soluções corporativas 
 
       <div class="lc-logo-strip lc-marquee" data-reveal="up" aria-hidden="true">
         <div class="lc-marquee__track" data-marquee data-speed="30">
-          @foreach ($solutionLogos as $logo)
+          @foreach (array_merge($mainLogos, $toolLogos) as $logo)
             <span class="lc-logo-plate"><img loading="lazy" src="{{ $page->baseUrl }}assets/images/{{ $logo }}" alt=""></span>
           @endforeach
         </div>

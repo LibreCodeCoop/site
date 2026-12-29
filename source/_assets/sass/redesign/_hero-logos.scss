@@ -9,7 +9,7 @@
 }
 .lc-logo-plate img { max-width: 78%; max-height: 78%; object-fit: contain; }
 
-/* Wide screens: the tools orbit the illustration, beside the headline. */
+/* Wide screens: the tools orbit the two main solutions, beside the headline. */
 .lc-orbit {
   --size: min(500px, calc(92vw - 740px));
   position: absolute;
@@ -23,27 +23,18 @@
   border: 1px dashed var(--ink-line-2);
   border-radius: 50%;
 }
-.lc-breaker {
+.lc-orbit__core {
   position: absolute;
-  inset: 26%;
-  width: 48%; height: 48%;
-  overflow: visible;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--size) * 0.03);
 }
-.lc-breaker__body { fill: var(--on-ink-strong); }
-.lc-breaker__limb,
-.lc-breaker__cuff,
-.lc-breaker__chain,
-.lc-breaker__spark { fill: none; stroke-linecap: round; stroke-linejoin: round; }
-.lc-breaker__limb { stroke: var(--on-ink-strong); stroke-width: 15; }
-.lc-breaker__limb--leg { stroke-width: 17; }
-.lc-breaker__cuff { stroke: var(--red); stroke-width: 9; stroke-linecap: butt; }
-.lc-breaker__chain { stroke: var(--on-ink-soft); stroke-width: 3; }
-.lc-breaker__spark { stroke: var(--red-2); stroke-width: 3; }
-.lc-breaker__weight { fill: var(--red-cta); }
-.lc-breaker__label {
-  fill: #fff;
-  font: 600 14px/1 var(--font-mono);
-  text-anchor: middle;
+.lc-orbit__core .lc-logo-plate {
+  width: calc(var(--size) * 0.36);
+  height: calc(var(--size) * 0.2);
 }
 .lc-orbit__ring {
   position: absolute;
