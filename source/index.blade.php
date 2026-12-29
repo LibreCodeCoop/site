@@ -8,6 +8,14 @@ description: Cooperativa de tecnologia especializada em soluções corporativas 
 @section('body')
 
   {{-- ==========================  HERO  ========================== --}}
+  @php
+    $solutionLogos = [
+      'solucoes/nextcloud.png', 'solucoes/mailcow.svg', 'solucoes/matomo.png', 'solucoes/suitecrm.png',
+      'solucoes/mautic.png', 'solucoes/akaunting.png', 'solucoes/kimai.png', 'logo/libresign.png',
+      'solucoes/limesurvey.png', 'solucoes/yourls.png', 'solucoes/moodle.png', 'solucoes/ieducar.png',
+      'solucoes/ojs.png',
+    ];
+  @endphp
   <section id="intro" class="lc-hero lc-hero--offer">
     <div class="lc-hero__inner">
       <p class="lc-eyebrow lc-hero__eyebrow" data-reveal="up">Cooperativa de tecnologia livre</p>
@@ -26,6 +34,26 @@ description: Cooperativa de tecnologia especializada em soluções corporativas 
       <div class="lc-hero__actions" data-reveal="up">
         <a href="#contact" class="lc-btn">Solicitar diagnóstico <span class="lc-btn__arrow">→</span></a>
         <a href="#why-us" class="lc-btn lc-btn--ghost">Ver soluções</a>
+      </div>
+
+      {{-- Decorative: every tool is named in the solutions section. Orbit on wide screens, strip on the others. --}}
+      <div class="lc-orbit" data-reveal="up" aria-hidden="true">
+        @include('_partials.chain_breaker')
+        <div class="lc-orbit__ring">
+          @foreach ($solutionLogos as $index => $logo)
+            <div class="lc-orbit__slot" style="--angle: {{ $index * 360 / count($solutionLogos) }}deg">
+              <span class="lc-logo-plate"><img loading="lazy" src="{{ $page->baseUrl }}assets/images/{{ $logo }}" alt=""></span>
+            </div>
+          @endforeach
+        </div>
+      </div>
+
+      <div class="lc-logo-strip lc-marquee" data-reveal="up" aria-hidden="true">
+        <div class="lc-marquee__track" data-marquee data-speed="30">
+          @foreach ($solutionLogos as $logo)
+            <span class="lc-logo-plate"><img loading="lazy" src="{{ $page->baseUrl }}assets/images/{{ $logo }}" alt=""></span>
+          @endforeach
+        </div>
       </div>
 
       <div class="lc-terminal" data-reveal="up" aria-hidden="true">
@@ -99,10 +127,15 @@ description: Cooperativa de tecnologia especializada em soluções corporativas 
 
         <div class="lc-tools-head" data-reveal="up">
           <h3>E todo o ecossistema livre que a sua operação precisa</h3>
-          <p>Aplicações para gestão, análise de dados e educação.</p>
+          <p>Aplicações para e-mail, gestão, análise de dados e educação.</p>
         </div>
 
         <div class="lc-tools" data-reveal="stagger">
+          <article class="lc-tool">
+            <div class="lc-tool__logo"><img loading="lazy" src="{{ $page->baseUrl }}assets/images/solucoes/mailcow.svg" alt="Logo do mailcow"></div>
+            <h4>Tenha e-mail no seu domínio</h4>
+            <p>Hospedagem de e-mail com dados sob seu controle, com o mailcow.</p>
+          </article>
           <article class="lc-tool">
             <div class="lc-tool__logo"><img loading="lazy" src="{{ $page->baseUrl }}assets/images/solucoes/matomo.png" alt="Logo do Matomo"></div>
             <h4>Entenda o público do seu site</h4>

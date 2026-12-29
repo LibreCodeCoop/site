@@ -1,0 +1,85 @@
+.lc-logo-plate {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border: 1px solid var(--ink-line-2);
+  border-radius: 14px;
+  box-shadow: 0 14px 34px -18px var(--shadow-ink);
+}
+.lc-logo-plate img { max-width: 78%; max-height: 78%; object-fit: contain; }
+
+/* Wide screens: the tools orbit the illustration, beside the headline. */
+.lc-orbit {
+  --size: min(500px, calc(92vw - 740px));
+  position: absolute;
+  top: 20px; right: 0;
+  width: var(--size); height: var(--size);
+}
+.lc-orbit::before {
+  content: "";
+  position: absolute;
+  inset: 10%;
+  border: 1px dashed var(--ink-line-2);
+  border-radius: 50%;
+}
+.lc-breaker {
+  position: absolute;
+  inset: 26%;
+  width: 48%; height: 48%;
+  overflow: visible;
+}
+.lc-breaker__body { fill: var(--on-ink-strong); }
+.lc-breaker__limb,
+.lc-breaker__cuff,
+.lc-breaker__chain,
+.lc-breaker__spark { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.lc-breaker__limb { stroke: var(--on-ink-strong); stroke-width: 15; }
+.lc-breaker__limb--leg { stroke-width: 17; }
+.lc-breaker__cuff { stroke: var(--red); stroke-width: 9; stroke-linecap: butt; }
+.lc-breaker__chain { stroke: var(--on-ink-soft); stroke-width: 3; }
+.lc-breaker__spark { stroke: var(--red-2); stroke-width: 3; }
+.lc-breaker__weight { fill: var(--red-cta); }
+.lc-breaker__label {
+  fill: #fff;
+  font: 600 14px/1 var(--font-mono);
+  text-anchor: middle;
+}
+.lc-orbit__ring {
+  position: absolute;
+  inset: 0;
+  animation: lc-orbit 70s linear infinite;
+}
+.lc-orbit__slot {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: calc(var(--size) * 0.17);
+  height: calc(var(--size) * 0.12);
+  margin: calc(var(--size) * -0.06) 0 0 calc(var(--size) * -0.085);
+  transform: rotate(var(--angle)) translateY(calc(var(--size) * -0.4)) rotate(calc(var(--angle) * -1));
+}
+/* Counter-rotation keeps the logos upright. */
+.lc-orbit__slot .lc-logo-plate {
+  width: 100%; height: 100%;
+  animation: lc-orbit 70s linear infinite reverse;
+}
+.lc-orbit:hover .lc-orbit__ring,
+.lc-orbit:hover .lc-orbit__slot .lc-logo-plate { animation-play-state: paused; }
+@keyframes lc-orbit { to { transform: rotate(360deg); } }
+
+/* Smaller screens: a sliding strip under the buttons. */
+.lc-logo-strip { display: none; margin-top: 24px; }
+.lc-logo-strip .lc-logo-plate {
+  flex: 0 0 auto;
+  width: 92px; height: 54px;
+  margin-right: 12px;
+}
+
+@media (max-width: 1199px) {
+  .lc-orbit { display: none; }
+  .lc-logo-strip { display: block; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lc-orbit__ring,
+  .lc-orbit__slot .lc-logo-plate { animation: none; }
+}
