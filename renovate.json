@@ -1,0 +1,41 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    "group:all",
+    ":disableDependencyDashboard"
+  ],
+  "enabledManagers": [
+    "composer",
+    "github-actions",
+    "npm"
+  ],
+  "vulnerabilityAlerts": {
+    "enabled": false
+  },
+  "packageRules": [
+    {
+      "description": "Dependabot handles everything by default",
+      "matchPackageNames": ["*"],
+      "enabled": false
+    },
+    {
+      "description": "Runtime versions and service images in workflows, not covered by Dependabot",
+      "matchManagers": ["github-actions"],
+      "matchDepTypes": ["container", "service", "uses-with"],
+      "enabled": true
+    },
+    {
+      "description": "Node.js and npm versions in package.json engines, not covered by Dependabot",
+      "matchManagers": ["npm"],
+      "matchDepTypes": ["engines"],
+      "enabled": true
+    },
+    {
+      "description": "PHP constraint in composer.json, not covered by Dependabot",
+      "matchManagers": ["composer"],
+      "matchDepNames": ["php"],
+      "enabled": true
+    }
+  ]
+}

@@ -1,11 +1,27 @@
 version: 2
-updates:
-  - package-ecosystem: "composer"
-    directory: "/"
+
+multi-ecosystem-groups:
+  all-dependencies:
     schedule:
-      interval: "weekly"
+      interval: weekly
+
+updates:
+  - package-ecosystem: composer
+    directory: /
+    patterns: ["*"]
+    multi-ecosystem-group: all-dependencies
+
+  - package-ecosystem: npm
+    directory: /
+    patterns: ["*"]
+    multi-ecosystem-group: all-dependencies
+
+  - package-ecosystem: github-actions
+    directory: /
+    patterns: ["*"]
+    multi-ecosystem-group: all-dependencies
 
   - package-ecosystem: docker
     directory: /.docker/php
-    schedule:
-      interval: daily
+    patterns: ["*"]
+    multi-ecosystem-group: all-dependencies
