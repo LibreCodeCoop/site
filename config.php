@@ -3,6 +3,9 @@
 use Illuminate\Support\Str;
 
 return [
+    // The site has a single language, so there are no translation catalogs.
+    'defaultLocale' => 'pt-BR',
+    'localization' => [],
     'production' => false,
     'matomo_container' => 'Ux1Y5m98_dev_08f02616a270a3d80b35beb7',
     // Public client-side widget identifier (not a secret): it is always visible in the rendered HTML.
