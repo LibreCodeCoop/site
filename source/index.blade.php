@@ -8,23 +8,24 @@ description: Cooperativa de tecnologia especializada em soluções corporativas 
 @section('body')
 
   {{-- ==========================  HERO  ========================== --}}
-  <section id="intro" class="lc-hero">
+  <section id="intro" class="lc-hero lc-hero--offer">
     <div class="lc-hero__inner">
       <p class="lc-eyebrow lc-hero__eyebrow" data-reveal="up">Cooperativa de tecnologia livre</p>
 
       <h1 data-hero-title>
-        <span class="lc-line"><span>Tecnologia com</span></span>
-        <span class="lc-line"><span class="lc-accent">transparência</span></span>
-        <span class="lc-line"><span>e <span class="lc-accent">liberdade</span></span></span>
+        <span class="lc-line"><span><span class="lc-accent">Nuvem privada</span></span></span>
+        <span class="lc-line"><span>e <span class="lc-accent">assinatura digital</span></span></span>
+        <span class="lc-line"><span>com software livre,</span></span>
+        <span class="lc-line"><span>hospedadas no Brasil</span></span>
       </h1>
 
       <p class="lc-hero__lead" data-reveal="up">
-        Somos uma cooperativa digital de especialistas em desenvolvimento de software livre.
+        Implantamos, hospedamos e damos suporte para órgãos públicos, empresas e organizações sociais.
       </p>
 
       <div class="lc-hero__actions" data-reveal="up">
-        <a href="#why-us" class="lc-btn">Ver soluções <span class="lc-btn__arrow">→</span></a>
-        <a href="{{ $page->baseUrl }}jobs" class="lc-btn lc-btn--ghost">Coopere conosco</a>
+        <a href="#contact" class="lc-btn">Solicitar diagnóstico <span class="lc-btn__arrow">→</span></a>
+        <a href="#why-us" class="lc-btn lc-btn--ghost">Ver soluções</a>
       </div>
 
       <div class="lc-terminal" data-reveal="up" aria-hidden="true">
@@ -44,53 +45,158 @@ description: Cooperativa de tecnologia especializada em soluções corporativas 
     </div>
   </section>
 
-  {{-- ==========================  PRINCÍPIOS (marquee)  ========================== --}}
-  <section class="lc-principles" aria-label="Princípios do cooperativismo">
-    <div class="lc-marquee">
-      <div class="lc-marquee__track" data-marquee data-speed="60">
-        <span>Adesão livre</span><span>Gestão democrática</span><span>Participação econômica</span><span>Autonomia</span><span>Educação, formação &amp; informação</span><span>Intercooperação</span><span>Interesse pela comunidade</span>
-        <span>Adesão livre</span><span>Gestão democrática</span><span>Participação econômica</span><span>Autonomia</span><span>Educação &amp; formação</span><span>Intercooperação</span><span>Interesse pela comunidade</span>
-      </div>
-    </div>
-  </section>
-
   <main id="main">
 
-    {{-- ==========================  QUEM SOMOS  ========================== --}}
-    <section id="about" class="lc-section lc-section--ink">
+    {{-- ==========================  SOLUÇÕES  ========================== --}}
+    <section id="why-us" class="lc-section lc-section--ink">
       <div class="lc-shell">
         <div class="lc-head" data-reveal="up">
-          <p class="lc-eyebrow lc-eyebrow--index"><b>01</b> / Quem somos</p>
-          <h2>Duas ideias, um mesmo princípio: <span class="lc-accent">poder distribuído</span></h2>
-          <p>Nossa forma de trabalhar e o software que construímos nascem da mesma convicção — decisões e código devem estar à vista de todos.</p>
+          <p class="lc-eyebrow lc-eyebrow--index"><b>01</b> / Soluções</p>
+          <h2>Ferramentas livres, prontas para o seu contexto</h2>
+          <p>Implantamos, hospedamos e damos suporte a aplicações livres, customizadas e adaptadas às necessidades de cada cliente.</p>
         </div>
 
-        <div class="lc-why" data-reveal="stagger">
-          <article class="lc-why__card">
-            <div class="lc-why__idx">01</div>
-            <div class="lc-why__icon"><img src="{{ $page->baseUrl }}assets/images/coop.png" alt="Cooperativismo"></div>
-            <h3>Por que uma cooperativa?</h3>
-            <p>Cooperativas são organizações democráticas, cujas decisões são tomadas de forma coletiva e transparente e onde os cooperados contribuem equitativamente dentro de um princípio de intercooperação e trabalho em conjunto que potencializam a qualidade, produtividade e a economia de escala nos serviços.</p>
-            <p>O movimento cooperativista trabalha para o desenvolvimento sustentável da comunidade na qual está inserido.</p>
-            <a class="lc-why__link" href="{{ $page->baseUrl }}posts/os-7-principios-do-cooperativismo" target="_blank" rel="noopener">Conheça os 7 princípios do cooperativismo <span aria-hidden="true">→</span></a>
+        <div class="lc-solutions">
+
+          <article class="lc-solution" data-reveal="up">
+            <div class="lc-solution__body">
+              <span class="lc-solution__idx">01 — nuvem privada</span>
+              <h3>Guarde e edite documentos em equipe</h3>
+              <p>Com o <strong>Nextcloud</strong>, sua nuvem privada para armazenamento de documentos e colaboração eficiente para equipes de qualquer tamanho.</p>
+              <a href="{{ $page->baseUrl }}nextcloud" class="lc-btn">Conheça o Nextcloud <span class="lc-btn__arrow">→</span></a>
+            </div>
+            <div class="lc-solution__media">
+              <img loading="lazy" src="{{ $page->baseUrl }}assets/images/solucoes/nextcloud.png" alt="Nextcloud — nuvem privada" data-media>
+            </div>
           </article>
 
-          <article class="lc-why__card">
-            <div class="lc-why__idx">02</div>
-            <div class="lc-why__icon"><img src="{{ $page->baseUrl }}assets/images/gnu.png" alt="Software livre / GNU"></div>
-            <h3>Por que software livre?</h3>
-            <p>Um projeto de licença livre é construído colaborativamente, de modo que está em constante crescimento e sendo constantemente testado e corrigido em suas atualizações. Por ser aberto, o código de um software livre é 100% auditável, permitindo identificar qualquer erro ou falha de segurança que possa deixar vulnerável os dados trafegados no sistema.</p>
-            <p>Por isso, um software livre permite uma política de segurança de dados muito mais transparente do que um software proprietário.</p>
+          <article class="lc-solution lc-solution--dpg" data-reveal="up">
+            <div class="lc-solution__body">
+              <span class="lc-solution__idx">02 — assinatura digital</span>
+              <h3>Assine documentos com validade jurídica</h3>
+              <p>Com o <strong>LibreSign</strong>, plataforma completa para assinatura digital de documentos, com praticidade e segurança.</p>
+
+              <a class="lc-dpg" href="https://www.digitalpublicgoods.net/r/libresign" target="_blank" rel="noopener"
+                 title="Ver o registro do LibreSign na Digital Public Goods Alliance">
+                <img class="lc-dpg__seal" loading="lazy"
+                     src="{{ $page->baseUrl }}assets/images/dpg/dpg-badge-w.svg"
+                     alt="Selo Digital Public Good (Bem Público Digital)">
+                <span class="lc-dpg__text">
+                  <b>Reconhecido como Bem Público Digital</b>
+                  <span class="lc-dpg__meta">Verificado pela Digital Public Goods Alliance</span>
+                </span>
+                <span class="lc-dpg__go" aria-hidden="true">↗</span>
+              </a>
+
+              <a href="https://libresign.coop/" target="_blank" rel="noopener" class="lc-btn">Conheça o LibreSign <span class="lc-btn__arrow">→</span></a>
+            </div>
+            <div class="lc-solution__media">
+              <img loading="lazy" src="{{ $page->baseUrl }}assets/images/logo/libresign.png" alt="LibreSign — assinatura digital" data-media>
+            </div>
           </article>
+
+        </div>
+
+        <div class="lc-tools-head" data-reveal="up">
+          <h3>E todo o ecossistema livre que a sua operação precisa</h3>
+          <p>Aplicações para e-mail, gestão, análise de dados e educação.</p>
+        </div>
+
+        <div class="lc-tools" data-reveal="stagger">
+          <article class="lc-tool">
+            <div class="lc-tool__logo"><img loading="lazy" src="{{ $page->baseUrl }}assets/images/solucoes/mailcow.svg" alt="Logo do mailcow"></div>
+            <h4>Tenha e-mail no seu domínio</h4>
+            <p>Hospedagem de e-mail com dados sob seu controle, com o mailcow.</p>
+          </article>
+          <article class="lc-tool">
+            <div class="lc-tool__logo"><img loading="lazy" src="{{ $page->baseUrl }}assets/images/solucoes/matomo.png" alt="Logo do Matomo"></div>
+            <h4>Entenda o público do seu site</h4>
+            <p>Analytics web com total privacidade e dados sob seu controle, com o Matomo.</p>
+          </article>
+          <article class="lc-tool">
+            <div class="lc-tool__logo"><img loading="lazy" src="{{ $page->baseUrl }}assets/images/solucoes/suitecrm.png" alt="Logo do SuiteCRM"></div>
+            <h4>Organize a relação com clientes</h4>
+            <p>CRM sem licença por usuário, com o SuiteCRM.</p>
+          </article>
+          <article class="lc-tool">
+            <div class="lc-tool__logo"><img loading="lazy" src="{{ $page->baseUrl }}assets/images/solucoes/mautic.png" alt="Logo do Mautic"></div>
+            <h4>Automatize seu marketing</h4>
+            <p>Campanhas e gestão de leads, com o Mautic.</p>
+          </article>
+          <article class="lc-tool">
+            <div class="lc-tool__logo"><img loading="lazy" src="{{ $page->baseUrl }}assets/images/solucoes/akaunting.png" alt="Logo do Akaunting"></div>
+            <h4>Controle suas finanças</h4>
+            <p>Gestão financeira e contábil online, com o Akaunting.</p>
+          </article>
+          <article class="lc-tool">
+            <div class="lc-tool__logo"><img loading="lazy" src="{{ $page->baseUrl }}assets/images/solucoes/kimai.png" alt="Logo do Kimai"></div>
+            <h4>Registre horas trabalhadas</h4>
+            <p>Controle de tempo e apontamento de horas, com o Kimai.</p>
+          </article>
+          <article class="lc-tool">
+            <div class="lc-tool__logo"><img loading="lazy" src="{{ $page->baseUrl }}assets/images/solucoes/limesurvey.png" alt="Logo do LimeSurvey"></div>
+            <h4>Faça pesquisas e formulários</h4>
+            <p>Questionários avançados com dados soberanos, com o LimeSurvey.</p>
+          </article>
+          <article class="lc-tool">
+            <div class="lc-tool__logo"><img loading="lazy" src="{{ $page->baseUrl }}assets/images/solucoes/yourls.png" alt="Logo do Yourls"></div>
+            <h4>Encurte links no seu domínio</h4>
+            <p>Encurtador de URLs próprio e com métricas, com o Yourls.</p>
+          </article>
+          <article class="lc-tool">
+            <div class="lc-tool__logo"><img loading="lazy" src="{{ $page->baseUrl }}assets/images/solucoes/moodle.png" alt="Logo do Moodle"></div>
+            <h4>Ofereça cursos online</h4>
+            <p>Ambiente completo de ensino a distância, com o Moodle.</p>
+          </article>
+          <article class="lc-tool">
+            <div class="lc-tool__logo"><img loading="lazy" src="{{ $page->baseUrl }}assets/images/solucoes/ieducar.png" alt="Logo do iEducar"></div>
+            <h4>Administre redes de ensino</h4>
+            <p>Gestão escolar pública, da matrícula ao histórico acadêmico, com o iEducar.</p>
+          </article>
+          <article class="lc-tool">
+            <div class="lc-tool__logo"><img loading="lazy" src="{{ $page->baseUrl }}assets/images/solucoes/ojs.png" alt="Logo do OJS"></div>
+            <h4>Publique periódicos científicos</h4>
+            <p>Publicação e gestão de revistas, com o OJS (Open Journal Systems).</p>
+          </article>
+        </div>
+
+        <div class="lc-tools-cta" data-reveal="up">
+          <p>Precisa de algo específico? Desenhamos a arquitetura sob medida para o seu caso.</p>
+          <a href="#contact" class="lc-btn">Solicitar diagnóstico <span class="lc-btn__arrow">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    {{-- ==========================  CLIENTES  ========================== --}}
+    <section id="clients" class="lc-section lc-section--paper">
+      <div class="lc-shell">
+        <div class="lc-head" data-reveal="up">
+          <p class="lc-eyebrow lc-eyebrow--index"><b>02</b> / Clientes</p>
+          <h2>Reconhecidos do setor público ao terceiro setor</h2>
+          <p>Nossa expertise e a singularidade de nosso modelo de negócio são creditadas por diversos atores dos setores público, privado e do terceiro setor.</p>
+        </div>
+      </div>
+
+      <div class="lc-clients-row lc-marquee" data-reveal="up">
+        <div class="lc-marquee__track" data-marquee data-pause-on-hover data-speed="34">
+          @php
+            $clients = [
+              'prefeitura-nikiti.png','client-2.png','client-3.png','client-4.jpg',
+              'client-5.png','client-6.png','nicbr.png','amperj.jpg'
+            ];
+          @endphp
+          @foreach (array_merge($clients, $clients) as $c)
+            <span class="lc-client"><img loading="lazy" src="{{ $page->baseUrl }}assets/images/clients/{{ $c }}" alt="Cliente LibreCode"></span>
+          @endforeach
         </div>
       </div>
     </section>
 
     {{-- ==========================  DIFERENCIAIS  ========================== --}}
-    <section id="diferenciais" class="lc-section lc-section--ink" style="padding-top:0">
+    <section id="diferenciais" class="lc-section lc-section--ink">
       <div class="lc-shell">
         <div class="lc-head" data-reveal="up">
-          <p class="lc-eyebrow lc-eyebrow--index"><b>02</b> / Por que a LibreCode</p>
+          <p class="lc-eyebrow lc-eyebrow--index"><b>03</b> / Por que a LibreCode</p>
           <h2>Controle, autonomia e <span class="lc-accent">soberania de dados</span></h2>
           <p>Unimos experiência técnica e valores cooperativistas para entregar soluções úteis, seguras e sustentáveis — sem prender a sua operação a um fornecedor.</p>
         </div>
@@ -130,142 +236,42 @@ description: Cooperativa de tecnologia especializada em soluções corporativas 
       </div>
     </section>
 
-    {{-- ==========================  SOLUÇÕES  ========================== --}}
-    <section id="why-us" class="lc-section lc-section--ink" style="padding-top:0">
-      <div class="lc-shell">
-        <div class="lc-head" data-reveal="up">
-          <p class="lc-eyebrow lc-eyebrow--index"><b>03</b> / Soluções</p>
-          <h2>Ferramentas livres, prontas para o seu contexto</h2>
-          <p>Todas as nossas soluções podem ser customizadas e adaptadas às necessidades de cada cliente. Confira!</p>
-        </div>
-
-        <div class="lc-solutions">
-
-          <article class="lc-solution" data-reveal="up">
-            <div class="lc-solution__body">
-              <span class="lc-solution__idx">01 — nuvem privada</span>
-              <h3>Nextcloud</h3>
-              <p>Sua nuvem privada para armazenamento de documentos e colaboração eficiente para equipes de qualquer tamanho.</p>
-              <a href="{{ $page->baseUrl }}nextcloud" class="lc-btn">Conheça <span class="lc-btn__arrow">→</span></a>
-            </div>
-            <div class="lc-solution__media">
-              <img loading="lazy" src="{{ $page->baseUrl }}assets/images/solucoes/nextcloud.png" alt="Nextcloud — nuvem privada" data-media>
-            </div>
-          </article>
-
-          <article class="lc-solution lc-solution--dpg" data-reveal="up">
-            <div class="lc-solution__body">
-              <span class="lc-solution__idx">02 — assinatura digital</span>
-              <h3>LibreSign</h3>
-              <p>Plataforma completa para assinatura digital de documentos, com praticidade, segurança e validade jurídica.</p>
-
-              <a class="lc-dpg" href="https://www.digitalpublicgoods.net/r/libresign" target="_blank" rel="noopener"
-                 title="Ver o registro do LibreSign na Digital Public Goods Alliance">
-                <img class="lc-dpg__seal" loading="lazy"
-                     src="{{ $page->baseUrl }}assets/images/dpg/dpg-badge-w.svg"
-                     alt="Selo Digital Public Good (Bem Público Digital)">
-                <span class="lc-dpg__text">
-                  <b>Reconhecido como Bem Público Digital</b>
-                  <span class="lc-dpg__meta">Verificado pela Digital Public Goods Alliance</span>
-                </span>
-                <span class="lc-dpg__go" aria-hidden="true">↗</span>
-              </a>
-
-              <a href="https://libresign.coop/" target="_blank" rel="noopener" class="lc-btn">Conheça <span class="lc-btn__arrow">→</span></a>
-            </div>
-            <div class="lc-solution__media">
-              <img loading="lazy" src="{{ $page->baseUrl }}assets/images/logo/libresign.png" alt="LibreSign — assinatura digital" data-media>
-            </div>
-          </article>
-
-        </div>
-
-        <div class="lc-tools-head" data-reveal="up">
-          <h3>E todo o ecossistema livre que a sua operação precisa</h3>
-          <p>Implantamos, hospedamos e damos suporte a aplicações livres para gestão, análise de dados e educação.</p>
-        </div>
-
-        <div class="lc-tools" data-reveal="stagger">
-          <article class="lc-tool">
-            <div class="lc-tool__logo"><img loading="lazy" src="{{ $page->baseUrl }}assets/images/solucoes/matomo.png" alt="Logo do Matomo"></div>
-            <h4>Matomo</h4>
-            <p>Analytics web com total privacidade e dados sob seu controle.</p>
-          </article>
-          <article class="lc-tool">
-            <div class="lc-tool__logo"><img loading="lazy" src="{{ $page->baseUrl }}assets/images/solucoes/suitecrm.png" alt="Logo do SuiteCRM"></div>
-            <h4>SuiteCRM</h4>
-            <p>Gestão de relacionamento com clientes, sem licença por usuário.</p>
-          </article>
-          <article class="lc-tool">
-            <div class="lc-tool__logo"><img loading="lazy" src="{{ $page->baseUrl }}assets/images/solucoes/mautic.png" alt="Logo do Mautic"></div>
-            <h4>Mautic</h4>
-            <p>Automação de marketing para campanhas e gestão de leads.</p>
-          </article>
-          <article class="lc-tool">
-            <div class="lc-tool__logo"><img loading="lazy" src="{{ $page->baseUrl }}assets/images/solucoes/akaunting.png" alt="Logo do Akaunting"></div>
-            <h4>Akaunting</h4>
-            <p>Gestão financeira e contábil online para a sua organização.</p>
-          </article>
-          <article class="lc-tool">
-            <div class="lc-tool__logo"><img loading="lazy" src="{{ $page->baseUrl }}assets/images/solucoes/kimai.png" alt="Logo do Kimai"></div>
-            <h4>Kimai</h4>
-            <p>Controle de tempo e apontamento de horas trabalhadas.</p>
-          </article>
-          <article class="lc-tool">
-            <div class="lc-tool__logo"><img loading="lazy" src="{{ $page->baseUrl }}assets/images/solucoes/limesurvey.png" alt="Logo do LimeSurvey"></div>
-            <h4>LimeSurvey</h4>
-            <p>Pesquisas e formulários avançados com dados soberanos.</p>
-          </article>
-          <article class="lc-tool">
-            <div class="lc-tool__logo"><img loading="lazy" src="{{ $page->baseUrl }}assets/images/solucoes/yourls.png" alt="Logo do Yourls"></div>
-            <h4>Yourls</h4>
-            <p>Encurtador de URLs próprio, com métricas e sob seu domínio.</p>
-          </article>
-          <article class="lc-tool">
-            <div class="lc-tool__logo"><img loading="lazy" src="{{ $page->baseUrl }}assets/images/solucoes/moodle.png" alt="Logo do Moodle"></div>
-            <h4>Moodle</h4>
-            <p>Ambiente completo de ensino a distância e cursos online.</p>
-          </article>
-          <article class="lc-tool">
-            <div class="lc-tool__logo"><img loading="lazy" src="{{ $page->baseUrl }}assets/images/solucoes/ieducar.png" alt="Logo do iEducar"></div>
-            <h4>iEducar</h4>
-            <p>Gestão escolar pública, da matrícula ao histórico acadêmico.</p>
-          </article>
-          <article class="lc-tool">
-            <div class="lc-tool__logo"><img loading="lazy" src="{{ $page->baseUrl }}assets/images/solucoes/ojs.png" alt="Logo do OJS"></div>
-            <h4>OJS</h4>
-            <p>Publicação e gestão de periódicos científicos (Open Journal Systems).</p>
-          </article>
-        </div>
-
-        <div class="lc-tools-cta" data-reveal="up">
-          <p>Precisa de algo específico? Desenhamos a arquitetura sob medida para o seu caso.</p>
-          <a href="#contact" class="lc-btn">Solicitar diagnóstico <span class="lc-btn__arrow">→</span></a>
+    {{-- ==========================  PRINCÍPIOS (marquee)  ========================== --}}
+    <section class="lc-principles" aria-label="Princípios do cooperativismo">
+      <div class="lc-marquee">
+        <div class="lc-marquee__track" data-marquee data-speed="60">
+          <span>Adesão livre</span><span>Gestão democrática</span><span>Participação econômica</span><span>Autonomia</span><span>Educação, formação &amp; informação</span><span>Intercooperação</span><span>Interesse pela comunidade</span>
+          <span>Adesão livre</span><span>Gestão democrática</span><span>Participação econômica</span><span>Autonomia</span><span>Educação &amp; formação</span><span>Intercooperação</span><span>Interesse pela comunidade</span>
         </div>
       </div>
     </section>
 
-    {{-- ==========================  CLIENTES  ========================== --}}
-    <section id="clients" class="lc-section lc-section--paper">
+    {{-- ==========================  QUEM SOMOS  ========================== --}}
+    <section id="about" class="lc-section lc-section--ink">
       <div class="lc-shell">
         <div class="lc-head" data-reveal="up">
-          <p class="lc-eyebrow lc-eyebrow--index"><b>04</b> / Clientes</p>
-          <h2>Reconhecidos do setor público ao terceiro setor</h2>
-          <p>Nossa expertise e a singularidade de nosso modelo de negócio são creditadas por diversos atores dos setores público, privado e do terceiro setor.</p>
+          <p class="lc-eyebrow lc-eyebrow--index"><b>04</b> / Quem somos</p>
+          <h2>Duas ideias, um mesmo princípio: <span class="lc-accent">poder distribuído</span></h2>
+          <p>Nossa forma de trabalhar e o software que construímos nascem da mesma convicção — decisões e código devem estar à vista de todos.</p>
         </div>
-      </div>
 
-      <div class="lc-clients-row lc-marquee" data-reveal="up">
-        <div class="lc-marquee__track" data-marquee data-speed="34">
-          @php
-            $clients = [
-              'prefeitura-nikiti.png','client-2.png','client-3.png','client-4.jpg',
-              'client-5.png','client-6.png','nicbr.png','amperj.jpg'
-            ];
-          @endphp
-          @foreach (array_merge($clients, $clients) as $c)
-            <span class="lc-client"><img loading="lazy" src="{{ $page->baseUrl }}assets/images/clients/{{ $c }}" alt="Cliente LibreCode"></span>
-          @endforeach
+        <div class="lc-why" data-reveal="stagger">
+          <article class="lc-why__card">
+            <div class="lc-why__idx">01</div>
+            <div class="lc-why__icon"><img src="{{ $page->baseUrl }}assets/images/coop.png" alt="Cooperativismo"></div>
+            <h3>Por que uma cooperativa?</h3>
+            <p>Cooperativas são organizações democráticas, cujas decisões são tomadas de forma coletiva e transparente e onde os cooperados contribuem equitativamente dentro de um princípio de intercooperação e trabalho em conjunto que potencializam a qualidade, produtividade e a economia de escala nos serviços.</p>
+            <p>O movimento cooperativista trabalha para o desenvolvimento sustentável da comunidade na qual está inserido.</p>
+            <a class="lc-why__link" href="{{ $page->baseUrl }}posts/os-7-principios-do-cooperativismo" target="_blank" rel="noopener">Conheça os 7 princípios do cooperativismo <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="lc-why__card">
+            <div class="lc-why__idx">02</div>
+            <div class="lc-why__icon"><img src="{{ $page->baseUrl }}assets/images/gnu.png" alt="Software livre / GNU"></div>
+            <h3>Por que software livre?</h3>
+            <p>Um projeto de licença livre é construído colaborativamente, de modo que está em constante crescimento e sendo constantemente testado e corrigido em suas atualizações. Por ser aberto, o código de um software livre é 100% auditável, permitindo identificar qualquer erro ou falha de segurança que possa deixar vulnerável os dados trafegados no sistema.</p>
+            <p>Por isso, um software livre permite uma política de segurança de dados muito mais transparente do que um software proprietário.</p>
+          </article>
         </div>
       </div>
     </section>

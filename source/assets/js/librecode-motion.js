@@ -155,7 +155,7 @@
         });
       }
 
-      gsap.to(marqueeTrack, {
+      var marqueeTween = gsap.to(marqueeTrack, {
         x: -singleSetWidth,
         duration: singleSetWidth / pixelsPerSecond,
         ease: "none",
@@ -164,6 +164,16 @@
           x: gsap.utils.unitize(gsap.utils.wrap(-singleSetWidth, 0))
         }
       });
+
+      if (marqueeTrack.hasAttribute("data-pause-on-hover")) {
+        // Mouse only: a tap has no reliable "leave" and could freeze the row.
+        marqueeTrack.parentElement.addEventListener("pointerenter", function (event) {
+          if (event.pointerType === "mouse") marqueeTween.pause();
+        });
+        marqueeTrack.parentElement.addEventListener("pointerleave", function () {
+          marqueeTween.play();
+        });
+      }
     });
 
     if (window.matchMedia("(pointer:fine)").matches) {

@@ -7,6 +7,8 @@
     transform: none !important;
   }
   .lc-marquee__track { transform: none !important; }
+  /* The track doesn't move, so let people scroll to the clipped items. */
+  .lc-marquee { overflow-x: auto; }
   .lc-caret { animation: none; }
   *, *::before, *::after {
     animation-duration: 0.001ms !important;

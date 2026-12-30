@@ -63,12 +63,13 @@
 .main-nav .active > a { color: var(--red-2); }
 .main-nav > ul > li:last-child > a {
   color: #fff;
-  background: var(--red);
+  background: var(--red-cta);
   margin-left: 8px;
   padding-inline: 18px;
 }
-.main-nav > ul > li:last-child > a:hover {
-  background: var(--red-2);
+.main-nav > ul > li:last-child > a:hover,
+.main-nav > ul > li:last-child > a:focus {
+  background: var(--red-cta-hover);
   color: #fff;
 }
 
@@ -125,6 +126,18 @@
   background: var(--ink-fill-2);
   border-left: 3px solid var(--red);
 }
+.mobile-nav a.lc-nav-cta,
+.mobile-nav .active > a.lc-nav-cta {
+  margin-top: 20px;
+  padding-left: 12px;
+  color: #fff;
+  text-align: center;
+  background: var(--red-cta);
+  border: 0;
+  border-radius: 8px;
+}
+.mobile-nav a.lc-nav-cta:hover,
+.mobile-nav a.lc-nav-cta:focus { background: var(--red-cta-hover); }
 .mobile-nav-active .mobile-nav { transform: translateX(0); }
 .mobile-nav-overly {
   position: fixed;
