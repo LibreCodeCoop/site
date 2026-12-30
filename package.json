@@ -28,7 +28,7 @@
         "gsap": "^3.12.5",
         "ionicons": "^5.0.1",
         "isotope-layout": "^3.0.6",
-        "jquery": "^3.5.1",
+        "jquery": "^4.0.0",
         "jquery-bridget": "^2.0.1",
         "lightbox2": "^2.11.1",
         "lineicons": "^1.0.3",
