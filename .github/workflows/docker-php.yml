@@ -58,7 +58,7 @@ jobs:
           echo "DOCKERFILE=$DOCKERFILE" >> "$GITHUB_OUTPUT"
 
       - name: Build container image
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           pull: true
           push: false
@@ -72,7 +72,7 @@ jobs:
 
       - name: Push container image
         if: github.ref == 'refs/heads/main'
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           pull: true
           push: true
