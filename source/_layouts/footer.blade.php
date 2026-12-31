@@ -61,7 +61,6 @@
   @yield('footer_scripts')
 
   <script type="module" src="{{ $page->baseUrl }}assets/build/ionicons/ionicons.esm.js"></script>
-  <script nomodule src="{{ $page->baseUrl }}assets/build/ionicons/ionicons.js"></script>
 
   <!-- Must load after the bundle above, which exposes the GSAP globals it uses -->
   <script src="{{ $page->baseUrl }}assets/js/librecode-motion.js"></script>
